@@ -22,7 +22,7 @@ Une web app installable sur le téléphone Android du propriétaire, utilisable 
 
 ## Steps
 - [x] 1. Socle et vérification : `package.json` sans dépendance, `scripts/check.mjs` et `scripts/serve.mjs` repris de `../compteur-tarot`, `index.html` minimal, premier test, `.claude/verify.sh` qui lance les commandes de Verify.
-- [ ] 2. Liste de départ `js/defaults.js` (voir plus bas) + tests : 59 affaires, identifiants fixes et uniques, 47 en rando et 57 en vélo.
+- [x] 2. Liste de départ `js/defaults.js` (voir plus bas) + tests : 59 affaires, identifiants fixes et uniques, 47 en rando et 57 en vélo.
 - [ ] 3. Données `js/store.js` + tests, sur le modèle de `../compteur-tarot/js/store.js` (format versionné, relecture avant chaque modification, données illisibles mises de côté) : base, catégories, sorties, copie d'une sortie avec repérage des nouveautés, cocher, mettre de côté, quantités, avancement.
 - [ ] 4. Export et import dans `js/store.js` + tests : contrôle strict du fichier avant toute modification, « Remplacer » et « Ajouter », fichier invalide qui ne change rien, calcul du rappel d'export.
 - [ ] 5. (UI) Accueil : sorties avec date, type et avancement ; nouvelle sortie depuis la base ou depuis une ancienne, avec les nouveautés proposées ; suppression avec confirmation. `js/ui.js` et la base de `css/app.css` repris de compteur-tarot.
