@@ -1,0 +1,12 @@
+{
+  "name": "rando-checklist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Checklist d'affaires pour la rando et le voyage à vélo, web app installable.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}
