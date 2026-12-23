@@ -7,7 +7,8 @@ export function newTripView({ store, go }) {
 
   /** Partie du formulaire qui dépend du point de départ. */
   function drawChoices(fromId) {
-    if (!fromId) {
+    if (fromId && !store.trip(fromId)) toast('Cette sortie n\'existe plus.', 'error');
+    if (!fromId || !store.trip(fromId)) {
       fill(choices, radioField('Type', 'kind', [['rando', 'Rando'], ['velo', 'Vélo']], 'rando'));
       return;
     }

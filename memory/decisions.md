@@ -7,3 +7,4 @@ One entry per decision, newest first: `YYYY-MM-DD: decision. Why.` Update or del
 2026-12-23: (Claude) Une affaire ajoutée à la main dans une sortie peut en être retirée (faute de frappe) ; une affaire venue de la base se met seulement de côté.
 2026-12-23: (Claude) Mettre une affaire de côté la décoche.
 2026-12-23: Adresse séparée de compteur-tarot (organisation GitHub dédiée). À la même adresse, les deux apps partageraient leurs données et leur cache hors ligne. Voir docs/plans/2026-12-23-checklist-rando-velo.md.
+2026-12-23: (Claude) Hors ligne : chaque version publiée a son cache complet, nommé par l'empreinte des fichiers (`VERSION` dans sw.js). Une nouvelle version sert à l'ouverture suivante. Le modèle « réseau d'abord » de compteur-tarot pouvait mélanger deux versions si le réseau coupait pendant une mise à jour.

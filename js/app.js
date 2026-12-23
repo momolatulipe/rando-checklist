@@ -14,6 +14,12 @@ function openStorage() {
     localStorage.removeItem(t);
     return { storage: localStorage, persistent: true };
   } catch {
+    // Stockage plein mais lisible : on garde les vraies données, pour pouvoir les voir et les exporter.
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) return { storage: localStorage, persistent: true };
+    } catch {
+      // stockage interdit
+    }
     return { storage: memoryStorage(), persistent: false };
   }
 }
@@ -88,7 +94,11 @@ if (!persistent) {
 
 // App installable et hors ligne : le service worker met tous les fichiers en cache.
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service worker non installé :', e));
+  navigator.serviceWorker.register('sw.js').then(
+    // Cherche une nouvelle version dès l'ouverture : le navigateur, seul, peut attendre longtemps.
+    (registration) => registration.update().catch(() => {}), // hors ligne : rien à faire
+    (e) => console.warn('Service worker non installé :', e),
+  );
 }
 // Demande au navigateur de ne pas effacer les données de lui-même quand la place manque.
 navigator.storage?.persist?.().catch(() => {});

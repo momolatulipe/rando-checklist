@@ -1,9 +1,12 @@
 // Service worker : met toute l'app en cache pour qu'elle marche sans réseau.
-// Stratégie « réseau d'abord » : en ligne, on prend la dernière version publiée (et on
-// rafraîchit le cache) ; hors ligne ou si le réseau traîne, on sert la copie en cache.
-// La liste ASSETS est vérifiée par scripts/check.mjs : tout fichier de l'app doit y être.
+// Chaque version publiée a son propre cache, rempli en entier avant de servir : l'app ne
+// mélange jamais des fichiers de deux versions, même si le réseau coupe pendant une mise à jour.
+// Une nouvelle version se télécharge à l'ouverture et sert à partir de l'ouverture suivante.
+// VERSION est l'empreinte des fichiers de l'app : après une modification,
+// lancer « node scripts/check.mjs --fix ». Le même script vérifie la liste ASSETS.
 const PREFIX = 'rando-checklist-';
-const CACHE = `${PREFIX}v1`;
+const VERSION = '6862d042a319';
+const CACHE = PREFIX + VERSION;
 const ASSETS = [
   './',
   './index.html',
@@ -25,9 +28,9 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  // Pas de skipWaiting : une page ouverte garde sa version jusqu'à sa fermeture.
   event.waitUntil(caches.open(CACHE)
-    .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
-    .then(() => self.skipWaiting()));
+    .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (event) => {
@@ -37,26 +40,19 @@ self.addEventListener('activate', (event) => {
     .then(() => self.clients.claim()));
 });
 
-// Au-delà de ce délai sans réponse du réseau (réseau faible), on sert la copie en cache.
-const NETWORK_TIMEOUT_MS = 3000;
-
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  const network = fetch(req).then(async (res) => {
-    if (res.ok) await (await caches.open(CACHE)).put(req, res.clone());
-    return res;
-  });
-  event.waitUntil(network.catch(() => {}));
   event.respondWith((async () => {
-    try {
-      const res = await Promise.race([network, new Promise((r) => setTimeout(r, NETWORK_TIMEOUT_MS, null))]);
-      if (res) return res;
-    } catch {
-      // hors ligne : on passe au cache
-    }
     const cache = await caches.open(CACHE);
-    const hit = (await cache.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await cache.match('./') : null);
-    return hit || network;
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      return await fetch(req);
+    } catch (e) {
+      const home = req.mode === 'navigate' && await cache.match('./');
+      if (home) return home;
+      throw e;
+    }
   })());
 });

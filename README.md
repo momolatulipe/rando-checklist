@@ -21,7 +21,7 @@ Tes listes restent sur ton téléphone : rien n'est envoyé sur internet, et il 
 3. Choisis **« Installer l'application »** (ou **« Ajouter à l'écran d'accueil »**), puis confirme.
 4. L'icône **Checklist** apparaît sur l'écran d'accueil.
 
-Ouvre-la une première fois avec du réseau : elle se garde alors en mémoire et marche ensuite en mode avion. Les nouvelles versions s'installent toutes seules quand tu l'ouvres avec du réseau.
+Ouvre-la une première fois avec du réseau : elle se garde alors en mémoire et marche ensuite en mode avion. Une nouvelle version se télécharge toute seule quand tu ouvres l'app avec du réseau, et apparaît la fois suivante, après l'avoir fermée.
 
 ## Ne pas perdre ses listes
 
@@ -55,5 +55,7 @@ node scripts/check.mjs       # cohérence des fichiers et de la liste du cache h
 node scripts/serve.mjs       # serveur local : http://127.0.0.1:8090
 node scripts/make-icons.mjs  # régénère les icônes
 ```
+
+Après toute modification de l'app, lance `node scripts/check.mjs --fix` : il met à jour `VERSION` dans `sw.js`, sans quoi la mise à jour n'arriverait pas sur les téléphones.
 
 Tout nouveau fichier dans `css/`, `js/` ou `icons/` doit être ajouté à la liste `ASSETS` de `sw.js`, sinon `scripts/check.mjs` échoue.

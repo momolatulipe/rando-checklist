@@ -2,8 +2,10 @@
 // - chaque fichier local référencé par index.html existe ;
 // - chaque import relatif des modules js/ existe ;
 // - le manifeste est un JSON valide et ses icônes existent ;
-// - la liste du cache hors ligne (sw.js) correspond exactement aux fichiers de l'app.
-import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+// - la liste du cache hors ligne (sw.js) correspond exactement aux fichiers de l'app ;
+// - VERSION dans sw.js est l'empreinte de ces fichiers (« --fix » la met à jour).
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -74,6 +76,16 @@ if (existsSync(swPath)) {
     const got = [...new Set(assets)].sort();
     for (const f of expected) if (!got.includes(f)) errors.push(`sw.js : fichier non mis en cache : ${f || './'}`);
     for (const f of got) if (f && !existsSync(join(root, f))) errors.push(`sw.js : fichier en cache absent : ${f}`);
+
+    // 5. version du cache : sans elle, une mise à jour publiée n'arriverait jamais sur le téléphone
+    const hash = createHash('sha256');
+    for (const f of expected.filter((x) => x && existsSync(join(root, x)))) hash.update(f).update(readFileSync(join(root, f)));
+    const version = hash.digest('hex').slice(0, 12);
+    const line = /const VERSION = '([^']*)';/;
+    if (sw.match(line)?.[1] !== version) {
+      if (process.argv.includes('--fix')) writeFileSync(swPath, sw.replace(line, `const VERSION = '${version}';`));
+      else errors.push('sw.js : VERSION n\'est pas à jour, lancer « node scripts/check.mjs --fix »');
+    }
   }
 }
 
