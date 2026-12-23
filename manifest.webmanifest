@@ -1,0 +1,19 @@
+{
+  "name": "Checklist Rando",
+  "short_name": "Checklist",
+  "description": "Checklist d'affaires pour la rando et le voyage à vélo.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/rando-checklist/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f5f8b",
+  "theme_color": "#1f5f8b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

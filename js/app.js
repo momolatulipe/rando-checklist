@@ -85,3 +85,10 @@ if (!persistent) {
 } else if (store.wasRecovered()) {
   toast('Tes données étaient illisibles : elles ont été mises de côté et l\'app repart de la liste de départ.', 'error');
 }
+
+// App installable et hors ligne : le service worker met tous les fichiers en cache.
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service worker non installé :', e));
+}
+// Demande au navigateur de ne pas effacer les données de lui-même quand la place manque.
+navigator.storage?.persist?.().catch(() => {});
