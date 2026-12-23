@@ -7,6 +7,11 @@ export const DATA_VERSION = 1;
 export const KINDS = ['rando', 'velo'];
 export const MAX_NAME = 60;
 export const MAX_QTY = 99;
+export const EXPORT_APP = 'rando-checklist';
+
+const DAY = 24 * 3600 * 1000;
+export const REMINDER_AFTER = 30 * DAY;
+export const SNOOZE = 7 * DAY;
 
 const ITEM_KINDS = [...KINDS, 'both'];
 
@@ -16,7 +21,13 @@ const key = (s) => cleanName(s).toLocaleLowerCase('fr');
 export const sameName = (a, b) => key(a) === key(b);
 const matchesKind = (item, kind) => item.kind === 'both' || item.kind === kind;
 
-const initialState = () => ({ version: DATA_VERSION, ...defaultBase(), trips: [] });
+const initialState = () => ({
+  version: DATA_VERSION,
+  ...defaultBase(),
+  trips: [],
+  unsavedSince: null, // date du premier changement depuis le dernier export
+  snoozedUntil: null, // rappel d'export masqué jusqu'à cette date
+});
 
 export function newId() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID();
@@ -76,7 +87,32 @@ export function checkShape(data) {
       && isName(i.category) && isQty(i.qty) && typeof i.checked === 'boolean' && typeof i.aside === 'boolean')
     && unique(t.items, (i) => i.id) && unique(t.items, (i) => key(i.name)))
     || !unique(trips, (t) => t.id)) return 'sortie mal formée.';
+  if (![data.unsavedSince, data.snoozedUntil].every((t) => t == null || isTime(t))) return 'date mal formée.';
   return null;
+}
+
+/** Lit un fichier de sauvegarde. Lève une erreur claire s'il n'est pas utilisable. */
+export function parseBackup(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error('Ce fichier n\'est pas une sauvegarde de la checklist (format illisible).');
+  }
+  if (data?.app !== EXPORT_APP) throw new Error('Ce fichier n\'est pas une sauvegarde de la checklist.');
+  const problem = checkShape(data);
+  if (problem) throw new Error(`Sauvegarde refusée : ${problem}`);
+  // Seuls les champs connus sont repris.
+  return {
+    categories: data.categories.map(({ id, name }) => ({ id, name })),
+    items: data.items.map(({ id, name, categoryId, kind, qty }) => ({ id, name, categoryId, kind, qty })),
+    trips: data.trips.map(({ id, name, kind, date, createdAt, items }) => ({
+      id, name, kind, date, createdAt,
+      items: items.map((i) => ({
+        id: i.id, baseId: i.baseId, name: i.name, category: i.category, qty: i.qty, checked: i.checked, aside: i.aside,
+      })),
+    })),
+  };
 }
 
 /**
@@ -97,7 +133,7 @@ export function createStore(storage = globalThis.localStorage, now = () => Date.
       const data = JSON.parse(raw);
       const problem = checkShape(data);
       if (problem) throw new Error(problem);
-      return data;
+      return { ...initialState(), ...data };
     } catch {
       // Données illisibles : on les met de côté au lieu de les écraser.
       storage.setItem(`${STORAGE_KEY}-illisible-${now()}`, raw);
@@ -133,6 +169,7 @@ export function createStore(storage = globalThis.localStorage, now = () => Date.
     const before = clone(state);
     try {
       const result = fn();
+      state.unsavedSince ??= now();
       save();
       return result;
     } catch (e) {
@@ -310,6 +347,63 @@ export function createStore(storage = globalThis.localStorage, now = () => Date.
       if (item.baseId) throw new Error('Cette affaire vient de ta liste : mets-la de côté.');
       trip.items = trip.items.filter((i) => i.id !== itemId);
     }),
+
+    // Sauvegarde
+    exportData() {
+      sync();
+      const { version, categories, items, trips } = state;
+      return JSON.stringify({
+        app: EXPORT_APP, exportedAt: new Date(now()).toISOString(), version, categories, items, trips,
+      }, null, 2);
+    },
+    /** À appeler une fois le fichier créé : le rappel d'export repart de zéro. */
+    markExported() {
+      sync();
+      state.unsavedSince = null;
+      state.snoozedUntil = null;
+      save();
+    },
+    /** Faut-il rappeler d'exporter ? */
+    needsExport: () => state.unsavedSince !== null && now() - state.unsavedSince > REMINDER_AFTER
+      && now() >= (state.snoozedUntil ?? 0),
+    snoozeExport: () => change(() => { state.snoozedUntil = now() + SNOOZE; }),
+
+    /**
+     * Importe un fichier de sauvegarde. Les sorties absentes s'ajoutent, les autres restent telles quelles.
+     * mode 'replace' : la liste de base devient celle du fichier ; 'add' : on ajoute ce qui manque.
+     * Renvoie { itemsAdded, tripsAdded, tripsSkipped }.
+     */
+    importData(text, mode) {
+      if (mode !== 'replace' && mode !== 'add') throw new Error('Choisis « Remplacer » ou « Ajouter ».');
+      const data = parseBackup(text);
+      return change(() => {
+        let itemsAdded = 0;
+        if (mode === 'replace') {
+          state.categories = data.categories;
+          state.items = data.items;
+          itemsAdded = data.items.length;
+        } else {
+          const catMap = new Map();
+          const categoryFor = (id) => {
+            if (!catMap.has(id)) {
+              const source = data.categories.find((c) => c.id === id);
+              let local = state.categories.find((c) => c.id === id) ?? state.categories.find((c) => sameName(c.name, source.name));
+              if (!local) { local = source; state.categories.push(local); }
+              catMap.set(id, local.id);
+            }
+            return catMap.get(id);
+          };
+          for (const item of data.items) {
+            if (state.items.some((i) => i.id === item.id || sameName(i.name, item.name))) continue;
+            state.items.push({ ...item, categoryId: categoryFor(item.categoryId) });
+            itemsAdded++;
+          }
+        }
+        const fresh = data.trips.filter((t) => !state.trips.some((x) => x.id === t.id));
+        state.trips.push(...fresh);
+        return { itemsAdded, tripsAdded: fresh.length, tripsSkipped: data.trips.length - fresh.length };
+      });
+    },
   };
 }
 
