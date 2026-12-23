@@ -5,6 +5,7 @@ import { homeView } from './views/home.js';
 import { newTripView } from './views/newtrip.js';
 import { tripView } from './views/trip.js';
 import { listView } from './views/list.js';
+import { backupView } from './views/backup.js';
 
 function openStorage() {
   try {
@@ -26,6 +27,7 @@ const routes = [
   [/^\/nouvelle$/, newTripView],
   [/^\/sortie\/([\w-]+)$/, tripView],
   [/^\/liste$/, listView],
+  [/^\/sauvegarde$/, backupView],
 ];
 
 const NAV = [

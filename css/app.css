@@ -178,3 +178,8 @@ input[type='checkbox'] { flex: none; width: 24px; height: 24px; margin: 0; accen
 .box .list-button:focus-visible { outline-offset: -3px; }
 .list-button:active { background: var(--surface-2); }
 .muted { color: var(--muted); }
+
+/* Import : le vrai champ fichier est caché, son libellé sert de bouton */
+.file-input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+[aria-live] { scroll-margin-bottom: calc(var(--nav-h) + var(--safe-b) + 8px); }
+.reminder { border-color: var(--accent); }

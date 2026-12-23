@@ -29,6 +29,12 @@ export function homeView({ store }) {
     const trips = store.trips();
     fill(root,
       header('Mes sorties'),
+      store.needsExport() && h('div', { class: 'card reminder' },
+        h('p', { class: 'item-title' }, 'Pense à sauvegarder'),
+        h('p', {}, 'Tes derniers changements ne sont que sur ce téléphone, depuis plus de 30 jours.'),
+        h('div', { class: 'row end' },
+          h('button', { class: 'btn ghost', type: 'button', onclick: () => { attempt(() => store.snoozeExport()); draw(); } }, 'Plus tard'),
+          h('a', { class: 'btn', href: '#/sauvegarde' }, 'Sauvegarder'))),
       h('a', { class: 'btn primary block big', href: '#/nouvelle' }, 'Nouvelle sortie'),
       trips.length
         ? h('ul', { class: 'list' }, trips.map(tripCard))

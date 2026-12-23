@@ -28,7 +28,7 @@ Une web app installable sur le téléphone Android du propriétaire, utilisable 
 - [x] 5. (UI) Accueil : sorties avec date, type et avancement ; nouvelle sortie depuis la base ou depuis une ancienne, avec les nouveautés proposées ; suppression avec confirmation. `js/ui.js` et la base de `css/app.css` repris de compteur-tarot.
 - [x] 6. (UI) Écran d'une sortie : cocher, avancement par catégorie, « Pas cette fois », quantité, ajout d'une affaire, renommer la sortie, message quand tout est prêt.
 - [x] 7. (UI) Page « Ma liste » : gérer la base et les catégories.
-- [ ] 8. (UI) Page « Sauvegarde » : exporter, importer avec le choix « Remplacer » ou « Ajouter », résultat clair ; rappel d'export sur l'accueil.
+- [x] 8. (UI) Page « Sauvegarde » : exporter, importer avec le choix « Remplacer » ou « Ajouter », résultat clair ; rappel d'export sur l'accueil.
 - [ ] 9. (UI) App installable et hors ligne : manifeste avec un identifiant propre (`/rando-checklist/`), icônes, `sw.js` limité à ses propres copies, demande de stockage durable au navigateur ; contrôle du mode hors ligne dans un vrai Chromium et contrôle visuel en clair et en sombre.
 - [ ] 10. README : description, installation sur Android, sauvegarde.
 - [ ] 11. Publication (système en ligne : GitHub). Le propriétaire crée une organisation GitHub gratuite réservée à cette app et donne son nom. Demander l'accord, puis : transférer le dépôt `MauPfau/rando-checklist` (aujourd'hui privé et vide) dans l'organisation et mettre à jour l'adresse locale du dépôt ; le rendre public ; pousser `master` vers `main` ; activer GitHub Pages (`main`, racine) ; vérifier que l'adresse répond. Aucune autre action en ligne. Le propriétaire installe ensuite l'app avec Brave et l'essaie en mode avion.
