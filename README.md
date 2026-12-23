@@ -2,6 +2,8 @@
 
 Une web app pour préparer ses affaires de rando ou de voyage à vélo. Elle s'installe sur un téléphone Android comme une vraie application et fonctionne sans réseau.
 
+**Ouvrir l'app : https://momolatulipe.github.io/rando-checklist/**
+
 ## Ce qu'elle fait
 
 - **Une liste par sortie** : crée une sortie (nom, date, rando ou vélo) et coche tes affaires au fur et à mesure. L'avancement s'affiche au total et par catégorie.
@@ -16,7 +18,7 @@ Tes listes restent sur ton téléphone : rien n'est envoyé sur internet, et il 
 
 ## Installer l'app sur Android
 
-1. Ouvre l'adresse de l'app dans **Brave** ou **Chrome**.
+1. Ouvre **https://momolatulipe.github.io/rando-checklist/** dans **Brave** ou **Chrome**.
 2. Touche le menu **⋮**.
 3. Choisis **« Installer l'application »** (ou **« Ajouter à l'écran d'accueil »**), puis confirme.
 4. L'icône **Checklist** apparaît sur l'écran d'accueil.
