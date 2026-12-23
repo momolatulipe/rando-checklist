@@ -5,7 +5,7 @@
 // VERSION est l'empreinte des fichiers de l'app : après une modification,
 // lancer « node scripts/check.mjs --fix ». Le même script vérifie la liste ASSETS.
 const PREFIX = 'rando-checklist-';
-const VERSION = '6862d042a319';
+const VERSION = '877e46d35127';
 const CACHE = PREFIX + VERSION;
 const ASSETS = [
   './',

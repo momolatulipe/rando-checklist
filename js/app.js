@@ -24,8 +24,16 @@ function openStorage() {
   }
 }
 
-const { storage, persistent } = openStorage();
-const store = createStore(storage);
+const opened = openStorage();
+let { persistent } = opened;
+let store;
+try {
+  store = createStore(opened.storage);
+} catch (e) { // données illisibles et stockage plein : on n'y touche pas
+  console.error(e);
+  persistent = false;
+  store = createStore(memoryStorage());
+}
 const app = document.getElementById('app');
 
 const routes = [

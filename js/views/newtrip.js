@@ -7,8 +7,7 @@ export function newTripView({ store, go }) {
 
   /** Partie du formulaire qui dépend du point de départ. */
   function drawChoices(fromId) {
-    if (fromId && !store.trip(fromId)) toast('Cette sortie n\'existe plus.', 'error');
-    if (!fromId || !store.trip(fromId)) {
+    if (!fromId) {
       fill(choices, radioField('Type', 'kind', [['rando', 'Rando'], ['velo', 'Vélo']], 'rando'));
       return;
     }
@@ -45,7 +44,14 @@ export function newTripView({ store, go }) {
       textField('Date de départ (facultatif)', 'date', { type: 'date', maxlength: null }),
       trips.length > 0 && selectField('Partir de', 'from',
         [['', 'Ma liste de base'], ...trips.map((t) => [t.id, `${t.name} (${KIND_LABEL[t.kind].toLowerCase()})`])], '',
-        { onchange: (e) => drawChoices(e.target.value) }),
+        { onchange: (e) => {
+          if (e.target.value && !store.trip(e.target.value)) { // supprimée depuis une autre page
+            toast('Cette sortie n\'existe plus.', 'error');
+            e.target.selectedOptions[0].remove();
+            e.target.value = '';
+          }
+          drawChoices(e.target.value);
+        } }),
       choices,
       h('button', { class: 'btn primary block big', type: 'submit' }, 'Créer la sortie')));
 }
