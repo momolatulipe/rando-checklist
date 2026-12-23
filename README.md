@@ -21,7 +21,7 @@ Tes listes restent sur ton téléphone : rien n'est envoyé sur internet, et il 
 3. Choisis **« Installer l'application »** (ou **« Ajouter à l'écran d'accueil »**), puis confirme.
 4. L'icône **Checklist** apparaît sur l'écran d'accueil.
 
-Ouvre-la une première fois avec du réseau : elle se garde alors en mémoire et marche ensuite en mode avion. Une nouvelle version se télécharge toute seule quand tu ouvres l'app avec du réseau, et apparaît la fois suivante, après l'avoir fermée.
+Ouvre-la une première fois avec du réseau : elle se garde alors en mémoire et marche ensuite en mode avion. Une nouvelle version se télécharge toute seule quand tu ouvres l'app quelques secondes avec du réseau, et apparaît la fois suivante, après l'avoir fermée.
 
 ## Ne pas perdre ses listes
 
