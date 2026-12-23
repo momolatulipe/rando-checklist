@@ -39,7 +39,7 @@ export function fill(el, ...children) {
 export const icon = (d) => h('svg', { viewBox: '0 0 24 24', class: 'icon', 'aria-hidden': 'true' }, h('path', { d }));
 export const ICONS = {
   trash: 'M5 7h14 M10 7V4h4v3 M7 7l1 13h8l1-13 M10 11v5 M14 11v5',
-  aside: 'M12 4v10 M8 10l4 4 4-4 M5 19h14',
+  aside: 'M12 4a8 8 0 1 0 .01 0 M8 12h8',
 };
 
 export const KIND_LABEL = { rando: 'Rando', velo: 'Vélo', both: 'Les deux' };

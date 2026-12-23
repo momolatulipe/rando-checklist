@@ -26,7 +26,7 @@ Une web app installable sur le téléphone Android du propriétaire, utilisable 
 - [x] 3. Données `js/store.js` + tests, sur le modèle de `../compteur-tarot/js/store.js` (format versionné, relecture avant chaque modification, données illisibles mises de côté) : base, catégories, sorties, copie d'une sortie avec repérage des nouveautés, cocher, mettre de côté, quantités, avancement.
 - [x] 4. Export et import dans `js/store.js` + tests : contrôle strict du fichier avant toute modification, « Remplacer » et « Ajouter », fichier invalide qui ne change rien, calcul du rappel d'export.
 - [x] 5. (UI) Accueil : sorties avec date, type et avancement ; nouvelle sortie depuis la base ou depuis une ancienne, avec les nouveautés proposées ; suppression avec confirmation. `js/ui.js` et la base de `css/app.css` repris de compteur-tarot.
-- [ ] 6. (UI) Écran d'une sortie : cocher, avancement par catégorie, « Pas cette fois », quantité, ajout d'une affaire, renommer la sortie, message quand tout est prêt.
+- [x] 6. (UI) Écran d'une sortie : cocher, avancement par catégorie, « Pas cette fois », quantité, ajout d'une affaire, renommer la sortie, message quand tout est prêt.
 - [ ] 7. (UI) Page « Ma liste » : gérer la base et les catégories.
 - [ ] 8. (UI) Page « Sauvegarde » : exporter, importer avec le choix « Remplacer » ou « Ajouter », résultat clair ; rappel d'export sur l'accueil.
 - [ ] 9. (UI) App installable et hors ligne : manifeste avec un identifiant propre (`/rando-checklist/`), icônes, `sw.js` limité à ses propres copies, demande de stockage durable au navigateur ; contrôle du mode hors ligne dans un vrai Chromium et contrôle visuel en clair et en sombre.

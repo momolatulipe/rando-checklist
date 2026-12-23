@@ -3,6 +3,7 @@ import { createStore, memoryStorage, STORAGE_KEY } from './store.js';
 import { h, toast, fill, icon } from './ui.js';
 import { homeView } from './views/home.js';
 import { newTripView } from './views/newtrip.js';
+import { tripView } from './views/trip.js';
 
 function openStorage() {
   try {
@@ -22,6 +23,7 @@ const app = document.getElementById('app');
 const routes = [
   [/^\/$/, homeView],
   [/^\/nouvelle$/, newTripView],
+  [/^\/sortie\/([\w-]+)$/, tripView],
 ];
 
 const NAV = [
