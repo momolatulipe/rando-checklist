@@ -1,0 +1,29 @@
+{
+  "model": "opusplan",
+  "autoMemoryEnabled": false,
+  "enabledPlugins": {
+    "harness-core@claude-harness": true,
+    "grill-me@claude-harness": true,
+    "find-skills@claude-harness": true,
+    "i-have-adhd@claude-harness": true,
+    "agent-browser@claude-harness": true,
+    "ui-ux-pro-max@claude-harness": true,
+    "taste-skill@claude-harness": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git log*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ],
+    "ask": [
+      "Bash(git push*)"
+    ]
+  }
+}

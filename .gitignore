@@ -1,0 +1,18 @@
+# Harness
+.claude/state/
+.claude/settings.local.json
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Profile additions
+node_modules/
+dist/
+build/
+.env
+.env.*
+coverage/
+*.log
