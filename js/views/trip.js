@@ -1,7 +1,7 @@
 // Écran d'une sortie : cocher, mettre de côté, quantités, ajouter une affaire.
 import {
   h, header, fill, icon, ICONS, KIND_LABEL, fmtDate, progressBar, formDialog, textField, qtyField, selectField, checkField,
-  attempt, toast,
+  attempt, toast, focusLater,
 } from '../ui.js';
 import { progress, groupByCategory, sameName } from '../store.js';
 
@@ -33,7 +33,7 @@ export function tripView({ store }, id) {
 
   function editQty(item) {
     formDialog(item.name, qtyField(item.qty), {
-      onSubmit: ({ qty }) => { store.setTripQty(id, item.id, qty); update(() => {}); },
+      onSubmit: ({ qty }) => { store.setTripQty(id, item.id, qty); update(() => {}); focusLater(`q-${item.id}`); },
     });
   }
 
@@ -71,7 +71,7 @@ export function tripView({ store }, id) {
           },
         }),
         h('span', {}, item.name)),
-      h('button', { class: 'qty', type: 'button', 'aria-label': `Quantité de ${item.name} : ${item.qty ?? 'aucune'}`, onclick: () => editQty(item) },
+      h('button', { class: 'qty', id: `q-${item.id}`, type: 'button', 'aria-label': `Quantité de ${item.name} : ${item.qty ?? 'aucune'}`, onclick: () => editQty(item) },
         item.qty ? `× ${item.qty}` : 'Qté'),
       h('button', {
         class: 'icon-btn', type: 'button', 'aria-label': `Pas cette fois : ${item.name}`, title: 'Pas cette fois',

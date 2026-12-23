@@ -85,6 +85,9 @@ export function attempt(fn) {
   }
 }
 
+/** Redonne le focus à un élément réaffiché, une fois la boîte de dialogue fermée. */
+export const focusLater = (id) => setTimeout(() => document.getElementById(id)?.focus({ preventScroll: true }));
+
 function openDialog(dlg) {
   dlg.addEventListener('close', () => dlg.remove());
   document.body.append(dlg);
@@ -126,7 +129,7 @@ export function formDialog(title, fields, { ok = 'Enregistrer', onSubmit, extra 
     h('div', { class: 'row end' },
       h('button', { class: 'btn ghost', type: 'button', onclick: () => dlg.close() }, 'Annuler'),
       h('button', { class: 'btn primary', type: 'submit' }, ok))),
-    extra?.(() => dlg.close()));
+    extra && extra(() => dlg.close()));
   openDialog(dlg);
 }
 
