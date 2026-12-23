@@ -1,3 +1,9 @@
 # Decisions
 
 One entry per decision, newest first: `YYYY-MM-DD: decision. Why.` Update or delete entries that stop being true.
+
+2026-12-23: (Claude) Une affaire gardée depuis une sortie entre dans la base pour les deux types (rando et vélo) ; à restreindre ensuite dans « Ma liste » si besoin.
+2026-12-23: (Claude) Noms uniques dans la base et dans une sortie (sans tenir compte des majuscules), 60 caractères au plus. Évite les doublons.
+2026-12-23: (Claude) Une affaire ajoutée à la main dans une sortie peut en être retirée (faute de frappe) ; une affaire venue de la base se met seulement de côté.
+2026-12-23: (Claude) Mettre une affaire de côté la décoche.
+2026-12-23: Adresse séparée de compteur-tarot (organisation GitHub dédiée). À la même adresse, les deux apps partageraient leurs données et leur cache hors ligne. Voir docs/plans/2026-12-23-checklist-rando-velo.md.
