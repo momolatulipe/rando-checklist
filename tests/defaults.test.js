@@ -4,17 +4,17 @@ import { defaultBase } from '../js/defaults.js';
 
 const forKind = (kind) => defaultBase().items.filter((i) => i.kind === 'both' || i.kind === kind);
 
-test('59 affaires de départ : 47 en rando, 57 en vélo', () => {
-  assert.equal(defaultBase().items.length, 59);
-  assert.equal(forKind('rando').length, 47);
-  assert.equal(forKind('velo').length, 57);
+test('75 affaires de départ : 61 en rando, 73 en vélo', () => {
+  assert.equal(defaultBase().items.length, 75);
+  assert.equal(forKind('rando').length, 61);
+  assert.equal(forKind('velo').length, 73);
 });
 
 test('identifiants et noms uniques, catégories existantes', () => {
   const { categories, items } = defaultBase();
   assert.equal(new Set(items.map((i) => i.id)).size, items.length);
   assert.equal(new Set(items.map((i) => i.name.toLocaleLowerCase('fr'))).size, items.length);
-  assert.equal(new Set(categories.map((c) => c.id)).size, 8);
+  assert.equal(new Set(categories.map((c) => c.id)).size, 9);
   for (const i of items) assert.ok(categories.some((c) => c.id === i.categoryId), i.name);
 });
 

@@ -8,6 +8,8 @@ const CATALOG = [
     ['batons', 'Bâtons + Embouts', 'rando'],
     ['chaussures', 'Chaussures'],
     ['trousse-secours', 'Trousse secours + Médicaments'],
+    ['pansements-ampoules', 'Pansements ampoules'],
+    ['couverture-survie', 'Couverture de survie'],
     ['sac-couchage', 'Sac couchage'],
     ['matelas', 'Matelas'],
     ['oreiller', 'Oreiller'],
@@ -19,11 +21,15 @@ const CATALOG = [
   ['vetements', 'Vêtements', 'both', [
     ['lunettes-soleil', 'Lunettes soleil'],
     ['pantalon', 'Pantalon'],
+    ['short-cycliste', 'Short/cycliste'],
     ['polaire', 'Polaire'],
+    ['doudoune', 'Doudoune'],
     ['chaussettes', 'Chaussettes'],
     ['t-shirts', 'T-shirts'],
     ['sous-vetements', 'Sous-vêtements'],
     ['leggings', 'Leggings'],
+    ['pyjama', 'Pyjama'],
+    ['maillot-bain', 'Maillot de bain'],
     ['chapeau', 'Chapeau'],
     ['tongs', 'Tongs'],
     ['cache-cou', '(Cache cou)'],
@@ -43,8 +49,12 @@ const CATALOG = [
     ['brosse-dent', 'Brosse à dent'],
     ['lingettes', 'Lingettes'],
     ['serviette', 'Serviette'],
+    ['microfibre', 'Microfibre'],
     ['savon', 'Savon'],
+    ['deodorant', 'Déodorant'],
     ['creme-solaire', 'Crème solaire'],
+    ['creme-hydratante', 'Crème hydratante'],
+    ['mouchoirs', 'Mouchoirs'],
     ['boules-quies', 'Boules Quies'],
   ]],
   ['electronique', 'Électronique', 'both', [
@@ -61,6 +71,7 @@ const CATALOG = [
   ['nourriture', 'Nourriture', 'both', [
     ['lyophilise', 'Lyophilisé'],
     ['snacks', 'Snacks'],
+    ['tisane-cafe', 'Tisane/café'],
   ]],
   ['velo', 'Vélo', 'velo', [
     ['casque', 'Casque'],
@@ -71,10 +82,17 @@ const CATALOG = [
     ['demonte-pneus', 'Démonte-pneus'],
     ['multi-outil', 'Multi-outil'],
     ['antivol', 'Antivol'],
+    ['cles-antivols', 'Clés antivols'],
     ['eclairage', 'Éclairage'],
     ['gants', 'Gants'],
+    ['rabane', 'Rabane'],
     ['cuissard', 'Cuissard'],
     ['huile-chaine', 'Huile de chaîne'],
+  ]],
+  ['bonus', 'Bonus', 'both', [
+    ['ecouteurs', 'Écouteurs'],
+    ['liseuse', 'Liseuse'],
+    ['cache-yeux', 'Cache-yeux'],
   ]],
 ];
 

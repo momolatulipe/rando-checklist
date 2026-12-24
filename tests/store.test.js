@@ -12,7 +12,7 @@ const itemNamed = (list, name) => list.find((i) => i.name === name);
 
 test('premier lancement : liste de départ, aucune écriture', () => {
   const { store, storage } = setup();
-  assert.equal(store.items().length, 59);
+  assert.equal(store.items().length, 75);
   assert.equal(store.trips().length, 0);
   assert.deepEqual(storage.keys(), []);
 });
@@ -21,11 +21,11 @@ test('une sortie ne contient que les affaires de son type, décochées', () => {
   const { store } = setup();
   const rando = store.createTrip({ name: 'Vercors', kind: 'rando', date: '2027-06-12' });
   const velo = store.createTrip({ name: 'Loire', kind: 'velo' });
-  assert.equal(rando.items.length, 47);
-  assert.equal(velo.items.length, 57);
+  assert.equal(rando.items.length, 61);
+  assert.equal(velo.items.length, 73);
   assert.ok(!itemNamed(rando.items, 'Casque'));
   assert.ok(!itemNamed(velo.items, 'Sac'));
-  assert.deepEqual(progress(rando.items), { done: 0, total: 47 });
+  assert.deepEqual(progress(rando.items), { done: 0, total: 61 });
   assert.equal(velo.date, null);
 });
 
@@ -47,10 +47,10 @@ test('cocher et mettre de côté : avancement et conservation', () => {
   store.setChecked(trip.id, tente.id, true);
   store.setAside(trip.id, itemNamed(trip.items, 'Matelas').id, true);
   const saved = reopen().trip(trip.id);
-  assert.deepEqual(progress(saved.items), { done: 1, total: 46 });
+  assert.deepEqual(progress(saved.items), { done: 1, total: 60 });
   const main = groupByCategory(saved.items)[0];
   assert.equal(main.name, 'Main stuff');
-  assert.deepEqual(progress(main.items), { done: 1, total: 12 });
+  assert.deepEqual(progress(main.items), { done: 1, total: 14 });
   store.setAside(trip.id, tente.id, true);
   store.setAside(trip.id, tente.id, false);
   assert.equal(itemNamed(store.trip(trip.id).items, 'Tente').checked, false);
@@ -97,7 +97,7 @@ test('repartir d\'une ancienne sortie : décochée, mises de côté gardées, no
   tick();
   const copy = store.copyTrip(old.id, { name: 'Automne', addMissing: [rep.id] });
   assert.equal(copy.kind, 'rando');
-  assert.equal(copy.items.length, 48);
+  assert.equal(copy.items.length, 62);
   assert.ok(copy.items.every((i) => !i.checked));
   assert.equal(itemNamed(copy.items, 'Gaz').aside, true);
   assert.equal(itemNamed(copy.items, 'T-shirts').qty, 2);
@@ -110,7 +110,7 @@ test('ajouter à une sortie, avec ou sans la garder dans la base', () => {
   const { store } = setup();
   const trip = store.createTrip({ name: 'Vercors', kind: 'rando' });
   const once = store.addTripItem(trip.id, { name: 'Jeu de cartes', category: 'Divers' });
-  assert.equal(store.items().length, 59);
+  assert.equal(store.items().length, 75);
   store.addTripItem(trip.id, { name: 'Répulsif', category: 'Hygiène', keep: true });
   const base = itemNamed(store.items(), 'Répulsif');
   assert.equal(base.kind, 'both');
@@ -118,7 +118,7 @@ test('ajouter à une sortie, avec ou sans la garder dans la base', () => {
   // affaire de vélo gardée depuis une rando : elle sert ensuite aux deux
   store.addTripItem(trip.id, { name: 'gants', category: 'Vêtements', keep: true });
   assert.equal(itemNamed(store.items(), 'Gants').kind, 'both');
-  assert.equal(store.items().length, 60);
+  assert.equal(store.items().length, 76);
   assert.throws(() => store.addTripItem(trip.id, { name: 'TENTE', category: 'Divers' }), /déjà dans cette sortie/);
   store.setAside(trip.id, itemNamed(trip.items, 'Popote').id, true);
   assert.throws(() => store.addTripItem(trip.id, { name: 'Popote', category: 'Divers' }), /Pas cette fois/);
@@ -140,7 +140,7 @@ test('catégories : ajouter, renommer, supprimer seulement si vide', () => {
   assert.throws(() => store.updateItem(tente.id, { ...tente, name: 'Footprint' }), /déjà/);
   store.deleteItem(tente.id);
   store.deleteCategory(c.id);
-  assert.equal(store.categories().length, 8);
+  assert.equal(store.categories().length, 9);
 });
 
 test('deux pages ouvertes ne s\'écrasent pas', () => {
@@ -158,7 +158,7 @@ test('données illisibles : mises de côté une seule fois, jamais effacées', (
     const storage = memoryStorage({ [STORAGE_KEY]: raw });
     const store = createStore(storage, () => 5);
     assert.equal(store.wasRecovered(), true);
-    assert.equal(store.items().length, 59);
+    assert.equal(store.items().length, 75);
     assert.equal(storage.getItem(`${STORAGE_KEY}-illisible-5`), raw);
     assert.equal(createStore(storage).wasRecovered(), false);
   }

@@ -25,7 +25,7 @@ test('téléphone neuf, « Remplacer » : même base et mêmes sorties', () => {
   const a = customised();
   const b = phone();
   const r = b.store.importData(a.store.exportData(), 'replace');
-  assert.deepEqual(r, { itemsAdded: 59, tripsAdded: 1, tripsSkipped: 0 });
+  assert.deepEqual(r, { itemsAdded: 75, tripsAdded: 1, tripsSkipped: 0 });
   assert.deepEqual(b.store.items(), a.store.items());
   assert.deepEqual(b.store.categories(), a.store.categories());
   assert.deepEqual(b.store.trips(), a.store.trips());
@@ -38,7 +38,7 @@ test('« Ajouter » : complète la base sans doublon, garde les sorties déjà l
   const mine = b.store.createTrip({ name: 'À moi', kind: 'velo' });
   const r = b.store.importData(file, 'add');
   assert.deepEqual(r, { itemsAdded: 1, tripsAdded: 1, tripsSkipped: 0 });
-  assert.equal(b.store.items().length, 60);
+  assert.equal(b.store.items().length, 76);
   assert.equal(b.store.items()[0].name, 'Tente');
   assert.equal(b.store.categories().at(-1).name, 'Divers');
   assert.ok(b.store.trip(mine.id));
@@ -52,7 +52,7 @@ test('« Remplacer » garde les sorties du téléphone', () => {
   const mine = b.store.createTrip({ name: 'À moi', kind: 'velo' });
   b.store.importData(customised().store.exportData(), 'replace');
   assert.equal(b.store.trips().length, 2);
-  assert.equal(b.store.trip(mine.id).items.length, 57);
+  assert.equal(b.store.trip(mine.id).items.length, 73);
 });
 
 test('fichier invalide : message clair, rien ne change', () => {
