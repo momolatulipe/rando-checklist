@@ -32,7 +32,7 @@ const CATALOG = [
     ['maillot-bain', 'Maillot de bain'],
     ['chapeau', 'Chapeau'],
     ['tongs', 'Tongs'],
-    ['cache-cou', '(Cache cou)'],
+    ['cache-cou', 'Cache cou'],
   ]],
   ['matos-repas', 'Matos repas', 'both', [
     ['rechaud', 'Réchaud + Briquet + Stand'],
